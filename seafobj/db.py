@@ -16,11 +16,11 @@ Base = automap_base()
 
 def load_db_url_from_env():
     envs = os.environ
-    host = envs.get("SEAFILE_MYSQL_DB_HOST")
-    username = envs.get("SEAFILE_MYSQL_DB_USER")
-    passwd = envs.get("SEAFILE_MYSQL_DB_PASSWORD")
-    dbname = envs.get("SEAFILE_MYSQL_DB_SEAFILE_DB_NAME")
-    port = int(envs.get("SEAFILE_MYSQL_DB_PORT", 3306))
+    host = envs.get("SEAFILE_DB_HOST")
+    username = envs.get("SEAFILE_DB_USER")
+    passwd = envs.get("SEAFILE_DB_PASSWORD")
+    dbname = envs.get("SEAFILE_SEAFILE_DB_NAME")
+    port = int(envs.get("SEAFILE_DB_PORT", 3306))
 
     if not host or not username or not passwd:
         return None
