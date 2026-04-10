@@ -64,12 +64,10 @@ class SeafObjStoreFS(AbstractObjStore):
 
     def write_obj(self, data, repo_id, obj_id):
         path = os.path.join(self.obj_dir, repo_id, obj_id[:2])
-        if not os.path.exists(path):
-            try:
-                os.makedirs(path)
-            except OSError as e:
-                if e.errno != errno.EEXIST:
-                    raise
+        try:
+            os.makedirs(path, exist_ok=True)
+        except OSError as e:
+            raise
 
         with NamedTemporaryFile(mode='w+b', dir=path, delete=False) as fp:
             fp.write(data)
